@@ -1,0 +1,35 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cin>>n;
+    double a[n], t;
+
+    for (int i=0;i<n;i++) {
+        cin >>a[i];
+    }
+
+    for(int i=0;i<n-1;i++){
+        for(int j=0;j<n-1-i;j++){
+            if(a[j]<a[j+1]){
+                t = a[j];
+                a[j] = a[j+1];
+                a[j+1] = t;
+            }
+        }
+    }
+
+    if (n<10) {
+        for (int i=0;i<n;i++) {
+            cout << a[i] << endl;
+        }
+    }
+    else {
+        for (int i=0;i<10;i++) {
+            cout << a[i] << endl;
+        }
+    }
+
+    return 0;
+}
